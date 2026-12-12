@@ -1,12 +1,17 @@
 import { revalidatePath } from "next/cache";
+import { connection } from "next/server";
 import postgres from "postgres";
 
-const connectionString =
-  process.env.DATABASE_URL ||
-  process.env.POSTGRES_URL ||
-  process.env.POSTGRES_PRISMA_URL;
+function getConnectionString() {
+  return (
+    process.env.DATABASE_URL ||
+    process.env.POSTGRES_URL ||
+    process.env.POSTGRES_PRISMA_URL
+  );
+}
 
 async function getProducts() {
+  const connectionString = getConnectionString();
   if (!connectionString) return [];
   const sql = postgres(connectionString, { ssl: "require" });
   await sql`create table if not exists products (
@@ -20,6 +25,8 @@ async function getProducts() {
 }
 
 export default async function Home() {
+  await connection();
+  const connectionString = getConnectionString();
   let products: Awaited<ReturnType<typeof getProducts>> = [];
   try {
     products = await getProducts();
@@ -29,6 +36,7 @@ export default async function Home() {
 
   async function addProduct(formData: FormData) {
     "use server";
+    const connectionString = getConnectionString();
     if (!connectionString) return;
 
     const name = String(formData.get("name") || "").trim();

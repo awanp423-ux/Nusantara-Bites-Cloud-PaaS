@@ -1,7 +1,9 @@
 import postgres from "postgres";
-import { NextResponse } from "next/server";
+import { NextResponse, connection } from "next/server";
 
 export async function GET() {
+  await connection();
+
   const connectionString =
     process.env.DATABASE_URL ||
     process.env.POSTGRES_URL ||
