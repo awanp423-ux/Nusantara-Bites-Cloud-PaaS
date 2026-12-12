@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>CC-Vercel-241011700959-Awan-Pratama</title>
+<style>
+@page{size:A4;margin:12mm}body{font-family:Arial,Helvetica,sans-serif;color:#26332d;font-size:9.5pt;line-height:1.42;margin:0}.page{page-break-after:always;min-height:267mm}.page:last-child{page-break-after:auto}.cover{display:flex;flex-direction:column;justify-content:center;text-align:center}.badge{align-self:center;background:#245b45;color:#fff;border-radius:999px;padding:3mm 6mm;font-weight:bold}h1{font-size:29pt;line-height:1.05;color:#245b45;margin:7mm 0}h2{font-size:18pt;color:#245b45;border-bottom:2px solid #e69b3c;padding-bottom:2mm;margin:0 0 4mm}h3{font-size:12pt;color:#9a672f;margin:3mm 0 2mm}.meta{margin:9mm auto;width:76%;border:1px solid #dde5df;border-radius:12px;padding:5mm}.box{border:1px solid #dde5df;border-radius:8px;padding:4mm;margin:3mm 0;background:#fbfdfb}.notice{border-left:5px solid #e69b3c;background:#fff7e8;padding:4mm;margin:3mm 0}.ok{display:inline-block;padding:1mm 3mm;border-radius:999px;background:#dff3e6;color:#245b45;font-weight:bold}.small{font-size:8pt;color:#66736c}.caption{text-align:center;font-size:8pt;color:#66736c;margin:1.5mm 0 3mm}.shot{width:100%;height:69mm;object-fit:contain;border:1px solid #ccd7cf;border-radius:7px;background:#fff}.shot-medium{width:100%;height:58mm;object-fit:contain;border:1px solid #ccd7cf;border-radius:7px;background:#fff}.shot-small{width:100%;height:43mm;object-fit:contain;border:1px solid #ccd7cf;border-radius:7px;background:#fff}.row{display:flex;gap:2%;justify-content:space-between}.col{width:49%}.url{word-break:break-all;color:#245b45;font-weight:bold}code{font-size:8.2pt;word-break:break-word}pre{background:#202722;color:#f7faf8;border-radius:7px;padding:3mm;font-size:8pt;overflow:hidden;white-space:pre-wrap}.steps{counter-reset:item}.steps div{counter-increment:item;margin:3mm 0;padding-left:11mm;position:relative}.steps div:before{content:counter(item);position:absolute;left:0;top:-1mm;width:8mm;height:8mm;border-radius:50%;background:#e69b3c;color:white;text-align:center;line-height:8mm;font-weight:bold}table{border-collapse:collapse;width:100%;margin:3mm 0}th{background:#245b45;color:white}th,td{border:1px solid #bfcac2;padding:2mm;text-align:left;vertical-align:top}.architecture{display:grid;grid-template-columns:1fr 24mm 1fr 24mm 1fr;align-items:center;text-align:center;gap:2mm;margin:5mm 0}.node{border:2px solid #245b45;border-radius:10px;padding:4mm 2mm;background:#f7fbf8;font-weight:bold}.arrow{font-size:17pt;color:#e69b3c;font-weight:bold}.check td:first-child{text-align:center;font-weight:bold;color:#245b45}footer{font-size:8pt;color:#7b817a;border-top:1px solid #ddd;padding-top:2mm;margin-top:4mm}.toc{font-size:11pt}.toc div{display:flex;border-bottom:1px dotted #bac5bd;padding:2mm 0}.toc span:first-child{flex:1}.toc span:last-child{font-weight:bold;color:#245b45}
+</style>
+</head>
+<body>
+
+<section class="page cover">
+<div class="badge">LAPORAN TUGAS INDIVIDU · CLOUD COMPUTING</div>
+<h1>Nusantara Bites</h1>
+<p style="font-size:16pt">Deploy Aplikasi Web dan PostgreSQL Terkelola pada Platform PaaS Vercel</p>
+<div class="meta"><b>Awan Pratama</b><br>NIM: 241011700959<br><br>Program Studi Sistem Informasi<br>Mata Kuliah Cloud Computing<br>Desember 2026</div>
+<p class="small">Dokumen final berisi implementasi, bukti deployment, integrasi database,<br>pengujian, preview deployment, analisis PaaS–IaaS, dan refleksi.</p>
+</section>
+
+<section class="page">
+<h2>Daftar Isi</h2>
+<div class="toc">
+<div><span>1. Identitas, Tujuan, dan Ringkasan</span><span>2</span></div>
+<div><span>2. Tinjauan Aplikasi dan Arsitektur</span><span>3</span></div>
+<div><span>3. Persiapan Lingkungan dan Repositori GitHub</span><span>4</span></div>
+<div><span>4. Implementasi Aplikasi Next.js</span><span>5</span></div>
+<div><span>5. Deployment Produksi ke Vercel</span><span>6</span></div>
+<div><span>6. Integrasi Database Neon PostgreSQL</span><span>7</span></div>
+<div><span>7. Pengujian Produk dan Health Check</span><span>8</span></div>
+<div><span>8. Preview Deployment pada Branch Terpisah</span><span>9</span></div>
+<div><span>9. Environment Variable dan Keamanan</span><span>10</span></div>
+<div><span>10. Perbandingan PaaS dan IaaS</span><span>11</span></div>
+<div><span>11. Refleksi, Evaluasi, dan Checklist</span><span>12</span></div>
+</div>
+<h3>Ringkasan Akses</h3>
+<div class="box"><b>Repository GitHub:</b><br><span class="url">https://github.com/awanp423-ux/Nusantara-Bites-Cloud-PaaS</span><br><br><b>URL produksi:</b><br><span class="url">https://nusantara-bites-cloud-paas.vercel.app</span><br><br><b>URL preview:</b><br><span class="url">https://nusantara-bites-cloud-paas-cp8m5c0xa-awanp423-ux.vercel.app</span></div>
+<p class="notice"><b>Bukti autentik:</b> seluruh screenshot pada laporan diambil dari proses implementasi yang dilakukan pada akun Vercel dan GitHub <b>awanp423-ux</b>. Nilai koneksi dan kredensial sensitif disamarkan atau tidak ditampilkan.</p>
+</section>
+
+<section class="page">
+<h2>1. Identitas, Tujuan, dan Ringkasan</h2>
+<table><tr><th>Komponen</th><th>Keterangan</th></tr><tr><td>Mata kuliah</td><td>Cloud Computing, Program Studi Sistem Informasi</td></tr><tr><td>Nama mahasiswa</td><td>Awan Pratama</td></tr><tr><td>NIM</td><td>241011700959</td></tr><tr><td>Sifat tugas</td><td>Individu</td></tr><tr><td>Tema aplikasi</td><td>Nusantara Bites — katalog UMKM camilan tradisional</td></tr><tr><td>Framework</td><td>Next.js App Router dan React</td></tr><tr><td>Platform PaaS</td><td>Vercel Paket Hobby</td></tr><tr><td>Database</td><td>PostgreSQL Neon dari Vercel Marketplace</td></tr></table>
+<h3>Tujuan Pembelajaran</h3>
+<div class="steps"><div>Menerapkan deployment aplikasi web dari repository GitHub tanpa mengelola server fisik atau mesin virtual.</div><div>Mengaktifkan deployment produksi serta preview deployment pada branch terpisah.</div><div>Menghubungkan aplikasi dengan PostgreSQL terkelola melalui environment variable.</div><div>Membedakan tanggung jawab pengguna dan penyedia layanan pada model PaaS dibandingkan IaaS.</div><div>Memastikan perubahan data tetap tersimpan meskipun aplikasi di-deploy ulang.</div></div>
+<h3>Fitur Utama</h3>
+<div class="box">Form tambah produk, pemilihan kategori, validasi nilai dasar, daftar produk yang dibaca dari database, identitas mahasiswa yang selalu tampil, serta endpoint <code>/health</code> untuk memeriksa status database.</div>
+<img class="shot-medium" src="vercel-production-app-connected.png"><div class="caption">Gambar 1. Tampilan aplikasi produksi yang menampilkan nama, NIM, form, dan katalog.</div>
+</section>
+
+<section class="page">
+<h2>2. Tinjauan Aplikasi dan Arsitektur</h2>
+<h3>Arsitektur Sistem</h3>
+<div class="architecture"><div class="node">Browser<br>Pengguna</div><div class="arrow">→</div><div class="node">Vercel<br>Next.js PaaS</div><div class="arrow">→</div><div class="node">Neon<br>PostgreSQL</div></div>
+<table><tr><th>Lapisan</th><th>Teknologi</th><th>Fungsi</th></tr><tr><td>Presentasi</td><td>React, Tailwind CSS</td><td>Menampilkan katalog dan form tambah produk.</td></tr><tr><td>Logika aplikasi</td><td>Next.js Server Components/Server Actions</td><td>Memvalidasi input dan menjalankan operasi database.</td></tr><tr><td>API status</td><td>Next.js Route Handler <code>/health</code></td><td>Mengecek keberadaan koneksi dan respons PostgreSQL.</td></tr><tr><td>Database</td><td>Neon Postgres</td><td>Menyimpan tabel <code>products</code> beserta data katalog.</td></tr><tr><td>CI/CD</td><td>GitHub + Vercel</td><td>Membangun dan mendistribusikan aplikasi untuk setiap push.</td></tr></table>
+<h3>Alur Tambah Produk</h3>
+<div class="steps"><div>Pengguna mengisi nama, harga, dan kategori pada formulir.</div><div>Server Action menerima <code>FormData</code> dan memvalidasi nama serta harga.</div><div>Aplikasi membaca <code>DATABASE_URL</code> dari environment variable.</div><div>Driver <code>postgres</code> membuat tabel bila belum tersedia.</div><div>Produk disimpan melalui query parameterized INSERT.</div><div>Halaman melakukan revalidation dan menampilkan data terbaru.</div></div>
+<h3>Alur Health Check</h3>
+<pre>GET /health
+  → baca DATABASE_URL/POSTGRES_URL/POSTGRES_PRISMA_URL
+  → buat koneksi PostgreSQL
+  → jalankan SELECT 1
+  → kembalikan JSON status healthy atau disconnected</pre>
+</section>
+
+<section class="page">
+<h2>3. Persiapan Lingkungan dan Repositori GitHub</h2>
+<h3>Langkah Implementasi</h3>
+<div class="steps"><div>Membuat proyek Next.js dengan TypeScript dan Tailwind CSS.</div><div>Memasang dependency <code>postgres</code> untuk koneksi PostgreSQL.</div><div>Memasang Git dan melakukan commit awal pada branch <code>master</code>.</div><div>Autentikasi GitHub CLI melalui device authorization.</div><div>Membuat repository publik <code>Nusantara-Bites-Cloud-PaaS</code>.</div><div>Menjadikan <code>main</code> sebagai default/production branch.</div><div>Membuat branch <code>preview-katalog</code> untuk preview deployment.</div></div>
+<div class="box"><b>Repository:</b> <span class="url">https://github.com/awanp423-ux/Nusantara-Bites-Cloud-PaaS</span><br><b>Branch produksi:</b> <code>main</code><br><b>Branch perubahan:</b> <code>preview-katalog</code></div>
+<div class="row"><div class="col"><img class="shot-small" src="github-vercel-app-install.png"><div class="caption">Gambar 2. Instalasi integrasi Vercel pada akun GitHub.</div></div><div class="col"><img class="shot-small" src="github-vercel-repo-selected.png"><div class="caption">Gambar 3. Pemilihan repository yang diizinkan untuk Vercel.</div></div></div>
+<h3>Output Git yang Divalidasi</h3>
+<table><tr><th>Pemeriksaan</th><th>Hasil</th></tr><tr><td>Repository publik</td><td>Berhasil dibuat pada akun awanp423-ux.</td></tr><tr><td>Commit source</td><td>Source aplikasi dan aset laporan berhasil dipush.</td></tr><tr><td>Branch preview</td><td>Berhasil dibuat dan dipush secara terpisah.</td></tr><tr><td>Branch main</td><td>Digunakan sebagai branch produksi.</td></tr></table>
+</section>
+
+<section class="page">
+<h2>4. Implementasi Aplikasi Next.js</h2>
+<h3>Struktur Teknis</h3>
+<table><tr><th>Berkas</th><th>Peran</th></tr><tr><td><code>app/page.tsx</code></td><td>Beranda katalog, form produk, daftar database, dan identitas mahasiswa.</td></tr><tr><td><code>app/health/route.ts</code></td><td>Route handler status koneksi database.</td></tr><tr><td><code>app/globals.css</code></td><td>Gaya global dan Tailwind CSS.</td></tr><tr><td><code>next.config.ts</code></td><td>Konfigurasi Next.js dan mode render dinamis.</td></tr><tr><td><code>.env.example</code></td><td>Nama variable environment tanpa credential nyata.</td></tr><tr><td><code>README.md</code></td><td>Petunjuk menjalankan, environment, dan endpoint.</td></tr></table>
+<h3>Bagian Kode yang Diperiksa</h3>
+<pre>function getConnectionString() {
+  return process.env.DATABASE_URL
+    || process.env.POSTGRES_URL
+    || process.env.POSTGRES_PRISMA_URL;
+}
+
+await sql`create table if not exists products (... )`;
+await sql`insert into products (name, price, category)
+  values (${name}, ${price}, ${category})`;</pre>
+<h3>Keamanan Input dan Database</h3>
+<div class="box">Nilai nama dibersihkan menggunakan <code>trim()</code>; harga dikonversi menjadi angka dan diuji dengan <code>Number.isFinite</code>. Tabel database dibuat otomatis, sedangkan parameter dinamis dikirim melalui prepared query yang disediakan library <code>postgres</code>.</div>
+<h3>Responsif dan Identitas</h3>
+<p>Layout menggunakan grid responsif dengan satu kolom pada layar kecil dan dua area pada desktop. Nama dan NIM ditampilkan pada navigasi serta footer agar memenuhi ketentuan laporan dan tampilan aplikasi.</p>
+<img class="shot-small" src="aplikasi.png"><div class="caption">Gambar 4. Implementasi tampilan lokal Nusantara Bites.</div>
+</section>
+
+<section class="page">
+<h2>5. Deployment Produksi ke Vercel</h2>
+<h3>Proses Deployment</h3>
+<div class="steps"><div>Masuk ke Vercel dan memulai New Project.</div><div>Memasukkan repository GitHub <code>Nusantara-Bites-Cloud-PaaS</code>.</div><div>Memilih Next.js sebagai framework hasil deteksi otomatis.</div><div>Menggunakan branch <code>main</code> untuk production deployment.</div><div>Menjalankan build dengan <code>npm run build</code> di lingkungan Vercel.</div><div>Mengaktifkan alias domain produksi <code>*.vercel.app</code>.</div></div>
+<img class="shot" src="vercel-new-project.png"><div class="caption">Gambar 5. Halaman New Project Vercel dan repository yang dipilih.</div>
+<h3>URL Publik yang Dihasilkan</h3>
+<div class="box"><b>Domain produksi utama:</b><br><span class="url">https://nusantara-bites-cloud-paas.vercel.app</span><br><br><b>Domain deployment:</b><br><span class="url">https://nusantara-bites-cloud-paas-cclnppjyy-awanp423-ux.vercel.app</span></div>
+<h3>Hasil Deployment</h3>
+<table><tr><th>Pemeriksaan</th><th>Hasil</th></tr><tr><td>Build Next.js</td><td><span class="ok">Ready</span></td></tr><tr><td>Domain publik</td><td>Tersedia di <code>*.vercel.app</code></td></tr><tr><td>Database</td><td>Terhubung setelah integrasi Neon.</td></tr><tr><td>Halaman utama</td><td>Dapat diakses publik dan responsif.</td></tr></table>
+</section>
+
+<section class="page">
+<h2>6. Integrasi Database Neon PostgreSQL</h2>
+<h3>Urutan Integrasi Marketplace</h3>
+<div class="steps"><div>Membuka Vercel Marketplace melalui halaman Storage/Integrations.</div><div>Memilih Neon sebagai penyedia PostgreSQL terkelola.</div><div>Memilih Create New Neon Account dan menyetujui terms.</div><div>Memilih region Washington, D.C. (East / iad1).</div><div>Memilih paket Free tanpa kartu kredit.</div><div>Membuat resource <code>neon-erin-bell</code>.</div><div>Memilih project <code>nusantara-bites-cloud-paas</code> dan environment Production/Preview.</div><div>Menyambungkan resource agar environment variable dibuat oleh Vercel.</div></div>
+<img class="shot-medium" src="neon-marketplace-page.png"><div class="caption">Gambar 6. Halaman integrasi Neon pada Vercel Marketplace.</div>
+<div class="row"><div class="col"><img class="shot-small" src="neon-team-selected.png"><div class="caption">Gambar 7. Pemilihan team Vercel.</div></div><div class="col"><img class="shot-small" src="neon-plan-region.png"><div class="caption">Gambar 8. Region dan paket Free Neon.</div></div></div>
+</section>
+
+<section class="page">
+<h2>7. Pengujian Produk dan Health Check</h2>
+<h3>Hasil Health Check</h3>
+<img class="shot-medium" src="vercel-production-health-connected.png"><div class="caption">Gambar 9. Endpoint <code>/health</code> mengembalikan status database connected.</div>
+<div class="box"><b>Respons JSON:</b><br><code>{"status":"healthy","database":"connected","name":"Awan Pratama","nim":"241011700959"}</code></div>
+<h3>Skenario Pengujian Data</h3>
+<table><tr><th>No.</th><th>Tindakan</th><th>Hasil</th><th>Status</th></tr><tr><td>1</td><td>Buka halaman produksi</td><td>Halaman dan identitas tampil</td><td><span class="ok">Berhasil</span></td></tr><tr><td>2</td><td>Isi nama produk Kue Lapis Legit</td><td>Nilai diterima form</td><td><span class="ok">Berhasil</span></td></tr><tr><td>3</td><td>Isi harga Rp35.000</td><td>Nilai dikonversi dan disimpan</td><td><span class="ok">Berhasil</span></td></tr><tr><td>4</td><td>Pilih kategori Kue Tradisional</td><td>Kategori ditampilkan pada kartu</td><td><span class="ok">Berhasil</span></td></tr><tr><td>5</td><td>Tekan Simpan ke Katalog</td><td>Jumlah menjadi satu produk</td><td><span class="ok">Berhasil</span></td></tr><tr><td>6</td><td>Akses <code>/health</code></td><td>Database terhubung</td><td><span class="ok">Berhasil</span></td></tr></table>
+<img class="shot-small" src="vercel-production-product-added.png"><div class="caption">Gambar 10. Kue Lapis Legit tersimpan dan ditampilkan kembali.</div>
+</section>
+
+<section class="page">
+<h2>8. Preview Deployment pada Branch Terpisah</h2>
+<h3>Alur Preview</h3>
+<div class="steps"><div>Branch produksi menggunakan <code>main</code>.</div><div>Branch terpisah bernama <code>preview-katalog</code> dibuat.</div><div>Perubahan disimpan dan dikirim ke GitHub.</div><div>Vercel membuat deployment khusus untuk branch tersebut.</div><div>URL preview diuji, kemudian perubahan digabung ke <code>main</code> untuk produksi.</div></div>
+<div class="box"><b>Branch preview:</b> <code>preview-katalog</code><br><b>URL preview:</b><br><span class="url">https://nusantara-bites-cloud-paas-cp8m5c0xa-awanp423-ux.vercel.app</span></div>
+<div class="row"><div class="col"><img class="shot-medium" src="vercel-preview-app.png"><div class="caption">Gambar 11. Tampilan katalog pada URL preview.</div></div><div class="col"><img class="shot-medium" src="vercel-preview-health.png"><div class="caption">Gambar 12. Health check pada URL preview.</div></div></div>
+<h3>Preview dan Produksi Dibandingkan</h3>
+<table><tr><th>Aspek</th><th>Preview</th><th>Produksi</th></tr><tr><td>Branch</td><td><code>preview-katalog</code></td><td><code>main</code></td></tr><tr><td>Tujuan</td><td>Pengujian sebelum rilis</td><td>Layanan publik final</td></tr><tr><td>URL</td><td>Unik untuk deployment preview</td><td>Domain tetap <code>*.vercel.app</code></td></tr><tr><td>Database</td><td>Tersambung ke Neon</td><td>Tersambung ke Neon</td></tr><tr><td>Health</td><td><span class="ok">Connected</span></td><td><span class="ok">Connected</span></td></tr></table>
+</section>
+
+<section class="page">
+<h2>9. Environment Variable dan Keamanan</h2>
+<h3>Variabel yang Digunakan</h3>
+<table><tr><th>Nama Variabel</th><th>Fungsi</th><th>Lokasi Penyimpanan</th></tr><tr><td><code>DATABASE_URL</code></td><td>Koneksi utama PostgreSQL</td><td>Environment Variable Vercel</td></tr><tr><td><code>POSTGRES_URL</code></td><td>Alternatif koneksi pooling</td><td>Environment Variable Vercel</td></tr><tr><td><code>POSTGRES_URL_NO_SSL</code></td><td>Parameter pooling tanpa SSL, bila tersedia</td><td>Environment Variable Vercel</td></tr><tr><td><code>POSTGRES_PRISMA_URL</code></td><td>Alternatif untuk klien Prisma</td><td>Environment Variable Vercel</td></tr></table>
+<img class="shot" src="vercel-environment-variables.png"><div class="caption">Gambar 13. Halaman Environment Variables Vercel; nilai credential harus disamarkan.</div>
+<h3>Praktik Keamanan yang Diterapkan</h3>
+<div class="steps"><div>Tidak menulis username, password, host, atau connection string pada source code.</div><div>Tidak mengunggah file <code>.env*</code> ke GitHub; template hanya memuat nama variabel kosong.</div><div>Aplikasi membaca credential secara runtime berdasarkan environment Vercel.</div><div>Screenshot laporan menyamarkan nilai rahasia.</div><div>Repository tidak menyertakan token atau kredensial autentikasi.</div></div>
+<div class="notice"><b>Catatan:</b> Neon menyediakan beberapa variable terintegrasi. Aplikasi memilih <code>DATABASE_URL</code> terlebih dahulu, kemudian alternatif yang tersedia agar kompatibel dengan konfigurasi Marketplace.</div>
+</section>
+
+<section class="page">
+<h2>10. Perbandingan PaaS dan IaaS</h2>
+<table><tr><th>Aspek Penilaian</th><th>PaaS — Vercel</th><th>IaaS — VM pada tugas UTS</th></tr><tr><td>Langkah deploy</td><td>Hubungkan GitHub, push branch, build otomatis, deploy ke edge/global URL.</td><td>Provisi VM, pilih OS, konfigurasi SSH, web server, runtime, firewall, dan copy source.</td></tr><tr><td>Waktu pengerjaan</td><td>Singkat setelah repository terhubung dan build berjalan.</td><td>Lebih lama karena konfigurasi server, dependency, network, dan domain dilakukan manual.</td></tr><tr><td>Tanggung jawab penyedia</td><td>Mengelola platform, runtime, build infrastructure, jaringan aplikasi, dan skalabilitas dasar.</td><td>Penyedia umumnya mengelola fisik/host VM; pengguna mengelola VM dan lapisan software.</td></tr><tr><td>Tanggung jawab pengguna</td><td>Source code, dependencies, konfigurasi environment, data aplikasi, dan integrasi database.</td><td>OS, patch, runtime, web server, aplikasi, firewall OS, backup, dan monitoring.</td></tr><tr><td>Biaya</td><td>Hobby gratis untuk penggunaan pribadi; batas build, bandwidth, atau resource dapat dikenakan sesuai paket.</td><td>Biaya VM, storage, bandwidth, IP publik, dan backup menurut kapasitas.</td></tr><tr><td>Lokasi data</td><td>Tergantung region database Marketplace; pada pekerjaan ini dipilih Washington, D.C. (East).</td><td>Tergantung region dan zona VM/disk yang dipilih.</td></tr></table>
+<h3>Analisis Pengalaman Nyata</h3>
+<div class="box">Pada tugas UTS, IaaS menuntut pengelolaan VM dan server secara langsung, termasuk akses jarak jauh, konfigurasi, proses layanan, serta pemantauan. Pada tugas Vercel, kode dapat dipush ke GitHub dan deployment dilakukan otomatis. Database dikelola melalui Neon Marketplace sehingga aplikasi tidak perlu mengelola proses database server sendiri. Praktik ini menunjukkan bahwa PaaS memindahkan sebagian tanggung jawab operasional ke penyedia, sementara pengguna tetap bertanggung jawab atas kode, konfigurasi, data, dan keamanan aplikasi.</div>
+<h3>Implikasi pada UMKM</h3>
+<table><tr><th>Kondisi UMKM</th><th>Model yang Lebih Sesuai</th></tr><tr><td>Tim kecil, butuh publikasi cepat, anggaran terbatas</td><td>PaaS</td></tr><tr><td>Aplikasi standar, trafik belum tinggi, ingin minim operasi</td><td>PaaS</td></tr><tr><td>Butuh OS khusus atau software legacy</td><td>IaaS</td></tr><tr><td>Butuh konfigurasi jaringan/security tingkat VM</td><td>IaaS</td></tr><tr><td>Butuh kepatuhan dan lokasi infrastruktur spesifik</td><td>IaaS atau arsitektur hibrida</td></tr></table>
+</section>
+
+<section class="page">
+<h2>11. Refleksi, Evaluasi, dan Checklist</h2>
+<h3>Refleksi Pengambilan Keputusan UMKM</h3>
+<div class="box">UMKM sebaiknya memilih PaaS untuk katalog, reservasi, landing page, atau aplikasi operasional yang perlu diluncurkan cepat dengan tim teknis terbatas. PaaS mengurangi beban administrasi server, patching, dan deployment. IaaS lebih tepat apabila UMKM membutuhkan kendali mendalam atas OS, software khusus, jaringan, integrasi legacy, atau kebutuhan kepatuhan yang tidak dapat terpenuhi oleh layanan PaaS. Pada skala meningkat, UMKM dapat memulai dengan PaaS dan beralih atau menambahkan IaaS pada komponen yang benar-benar memerlukan kontrol khusus.</div>
+<h3>Evaluasi Ketentuan Wajib</h3>
+<table class="check"><tr><th>No.</th><th>Ketentuan</th><th>Status</th><th>Bukti</th></tr><tr><td>1</td><td>Repository GitHub terhubung</td><td>Terpenuhi</td><td>Repository, commit, dan branch</td></tr><tr><td>2</td><td>Aplikasi dapat diakses via domain *.vercel.app</td><td>Terpenuhi</td><td>URL produksi dan screenshot</td></tr><tr><td>3</td><td>Branch terpisah menghasilkan preview</td><td>Terpenuhi</td><td>URL preview dan branch preview-katalog</td></tr><tr><td>4</td><td>Database Postgres terhubung</td><td>Terpenuhi</td><td>Neon resource dan tabel produk</td></tr><tr><td>5</td><td>Kredensial hanya environment variable</td><td>Terpenuhi</td><td>Screenshot variable dan source aman</td></tr><tr><td>6</td><td>Nama dan NIM tampil</td><td>Terpenuhi</td><td>Header dan footer aplikasi</td></tr></table>
+<h3>Checklist Pengumpulan LMS Mentari</h3>
+<table><tr><th>Luaran</th><th>Status</th></tr><tr><td>URL produksi *.vercel.app</td><td><span class="ok">Siap</span></td></tr><tr><td>URL preview deployment</td><td><span class="ok">Siap</span></td></tr><tr><td>Repository GitHub publik</td><td><span class="ok">Siap</span></td></tr><tr><td>Laporan PDF 3–5 halaman atau lebih</td><td><span class="ok">Siap — versi profesional</span></td></tr><tr><td>Screenshot aplikasi dan /health</td><td><span class="ok">Dilampirkan</span></td></tr><tr><td>Screenshot dashboard, preview, database, environment</td><td><span class="ok">Dilampirkan</span></td></tr></table>
+<h3>Kesimpulan Akhir</h3>
+<p>Aplikasi Nusantara Bites berhasil diterapkan sebagai katalog UMKM berbasis Next.js, ditempatkan pada Vercel PaaS, dihubungkan ke Neon PostgreSQL, dan diuji pada lingkungan produksi serta preview. Pengujian menunjukkan endpoint health terhubung, produk dapat ditambah dan ditampilkan, serta semua aset konfigurasi dan bukti tersedia dalam dokumentasi ini.</p>
+<footer>Awan Pratama · 241011700959 · Nusantara Bites · CC-Vercel-241011700959-Awan-Pratama.pdf</footer>
+</section>
+
+</body>
+</html>
